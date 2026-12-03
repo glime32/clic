@@ -20,6 +20,8 @@ Wayland gives no `xdotool`, so `clic` is a tiny virtual mouse made with `uinput`
 | `down X Y` / `up X Y` | press / release |
 | `drag X1 Y1 X2 Y2` | drag and drop |
 | `scroll X Y N` / `hscroll X Y N` | wheel (N > 0 = down / right) |
+| `key COMBO` | key or shortcut: `escape`, `return`, `f5`, `meta+n`, `ctrl+c`… |
+| `type WORD` | types WORD on a French AZERTY layout, accents included |
 | `wait MS` | pause |
 | `ping` / `quit` | check / stop the daemon |
 
