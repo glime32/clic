@@ -36,6 +36,8 @@ Viser le centre de l'élément, pas son bord. Pour un résultat lent (popup, app
 | `drag X1 Y1 X2 Y2` | glisser-déposer (gauche), trajet progressif |
 | `scroll X Y N` | molette, N > 0 vers le bas, N < 0 vers le haut |
 | `hscroll X Y N` | molette horizontale, N > 0 vers la droite |
+| `key COMBO` | touche ou raccourci : `escape`, `return`, `backspace`, `space`, `tab`, `up`, `f5`, un caractère, ou `meta+n`, `meta+shift+v`, `ctrl+c` (modificateurs `meta`, `ctrl`, `alt`, `altgr`, `shift`) |
+| `type MOT` | tape MOT tel quel en AZERTY (fr), accents compris ; un espace : `key space` |
 | `wait MS` | pause (max 60 000) |
 | `ping` / `quit` | vérifier le démon / l'arrêter |
 
@@ -72,7 +74,8 @@ Les images vont dans `$XDG_RUNTIME_DIR/clic/` (effacées au bout d'une heure). P
 - C'est le **vrai pointeur** de l'utilisateur, qui peut être en train de s'en servir. Rester bref, ne pas enchaîner des dizaines d'essais à l'aveugle, et le prévenir quand on va cliquer.
 - Ne jamais cliquer sur une action destructive ou engageante (supprimer, envoyer, payer, accepter une demande d'autorisation ou de sécurité) sans son accord explicite.
 - Survoler fait apparaître des infobulles qui peuvent cacher la cible : déplacer le pointeur ailleurs avant une capture si besoin.
-- Pas de clavier (saisie de texte) pour l'instant.
+- **Clavier** (`key`, `type`) : il tape dans la fenêtre qui a le focus, souvent le terminal de l'agent lui-même. Vérifier d'abord quelle fenêtre est active, ne jamais envoyer `return` ni `escape` à l'aveugle. Le clavier virtuel n'existe que le temps d'une commande qui tape. `/dev/uinput` doit être accessible à l'utilisateur (règle uaccess, par exemple celle de KDE Connect).
+- **Essayer sans rien envoyer** : `CLIC_A_SEC=1 clic daemon 2880 1800 1.6` dans un `XDG_RUNTIME_DIR` à part écrit les touches sur sa sortie au lieu de créer des périphériques.
 
 ## Dépannage
 

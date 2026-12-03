@@ -20,6 +20,8 @@ Sous Wayland, pas de `xdotool` : `clic` est une petite souris virtuelle faite av
 | `down X Y` / `up X Y` | appuyer / relâcher |
 | `drag X1 Y1 X2 Y2` | glisser-déposer |
 | `scroll X Y N` / `hscroll X Y N` | molette (N > 0 = vers le bas / la droite) |
+| `key COMBO` | touche ou raccourci : `escape`, `return`, `f5`, `meta+n`, `ctrl+c`… |
+| `type MOT` | tape MOT en AZERTY (fr), accents compris |
 | `wait MS` | pause |
 | `ping` / `quit` | vérifier / arrêter le démon |
 
