@@ -39,6 +39,8 @@ Commands chain in one call: `clic move 1440 1799 wait 300 click 2165 1759`.
 
 ## Install
 
+**Download:** [latest release](https://github.com/glime32/clic/releases/latest), built for Linux x86-64.
+
 Needs `gcc`, `spectacle`, ImageMagick (`magick`), `kscreen-doctor` and write access to `/dev/uinput` (on many distros the Steam or KDE Connect packages already grant it to the logged-in user; check with `getfacl /dev/uinput`).
 
 ```bash
