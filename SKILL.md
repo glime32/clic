@@ -1,85 +1,85 @@
 ---
 name: clic
-description: Piloter la souris sur le bureau KDE Plasma (Wayland) de ce PC et voir l'écran — cliquer, double-cliquer, clic droit, glisser, molette, survoler, faire apparaître la barre des tâches auto-masquée — avec des captures annotées d'une grille de coordonnées pour viser au pixel près. Utilise ce skill dès qu'il faut interagir avec une interface graphique ou vérifier à l'écran un changement d'UI sur cette machine : tester un widget/plasmoïde de la barre, ouvrir un menu ou un popup, appuyer sur un bouton d'une appli, contrôler qu'un clic fait bien ce qu'il faut — même si l'utilisateur ne dit pas « clic » (« teste-le », « vérifie que ça marche », « essaie de déplier le widget », « click the button », « check it on screen »).
+description: Drive the mouse on this PC's KDE Plasma (Wayland) desktop and see the screen — click, double-click, right-click, drag, scroll, hover, reveal the auto-hidden taskbar — with screenshots annotated with a coordinate grid to aim to the pixel. Use this skill whenever you need to interact with a graphical interface or check a UI change on screen on this machine: test a widget/plasmoid in the panel, open a menu or popup, press a button in an app, confirm that a click does what it should — even if the user doesn't say "click" ("teste-le", "vérifie que ça marche", "essaie de déplier le widget", "click the button", "check it on screen").
 ---
 
-# clic — souris et captures d'écran (KDE Plasma, Wayland)
+# clic — mouse and screenshots (KDE Plasma, Wayland)
 
-Deux commandes, dans `~/.local/bin` :
+Two commands, in `~/.local/bin`:
 
-- **`clic`** : souris virtuelle. Le pointeur va **exactement** au pixel demandé (périphérique absolu, sans accélération). ~1 ms par commande, ~0,3 s pour le tout premier appel (le démon se lance seul, puis s'arrête après 15 min sans usage).
-- **`clic-shot`** : capture plein écran (~0,3 s) avec une **grille de coordonnées** ; affiche le chemin du PNG, à lire avec l'outil Read.
+- **`clic`**: virtual mouse. The pointer goes **exactly** to the requested pixel (absolute device, no acceleration). ~1 ms per command, ~0.3 s for the very first call (the daemon starts by itself, then stops after 15 min without use).
+- **`clic-shot`**: full-screen capture (~0.3 s) with a **coordinate grid**; prints the PNG path, to be read with the Read tool.
 
-Si `clic` est introuvable ou répond « démon injoignable » : lancer `sh ~/.claude/skills/clic/scripts/install.sh` (compile et installe, aucun service à activer).
+If `clic` is missing or answers "démon injoignable" (daemon unreachable): run `sh ~/.claude/skills/clic/scripts/install.sh` (builds and installs, no service to enable).
 
-## Coordonnées
+## Coordinates
 
-Ce sont les **pixels réels de la capture plein écran** (par exemple 2880×1800 pour un écran mis à l'échelle à 160 %). Les nombres jaunes de la grille sont directement les valeurs à donner à `clic`. Ne jamais deviner une position : la lire sur une capture fraîche, car les éléments bougent (la zone de notification change de largeur, les fenêtres se déplacent).
+They are the **real pixels of the full-screen capture** (for example 2880×1800 for a screen scaled to 160%). The yellow numbers of the grid are the values to give to `clic`. Never guess a position: read it on a fresh capture, because things move (the system tray changes width, windows move).
 
-## Boucle de travail
+## Work loop
 
-1. **Vue d'ensemble** : `clic-shot` → lire l'image (réduite à ~1440 px, grille tous les 200 px).
-2. **Zoom sur la cible** : `clic-shot -r X Y LARGEUR HAUTEUR` → zone agrandie avec une grille fine. `-r` réutilise la même capture : plusieurs zooms sans recapturer.
-3. **Agir** : `clic click X Y`. Enchaîner plusieurs actions dans **un seul appel** (plus rapide, et l'état de l'écran ne change pas entre deux appels).
-4. **Vérifier** : nouvelle capture de la zone concernée, dans la **même commande Bash** que l'action (`clic … && clic-shot …`), avant que l'écran ne change (barre qui se remasque, infobulle…).
+1. **Overview**: `clic-shot` → read the image (scaled down to ~1440 px, grid every 200 px).
+2. **Zoom on the target**: `clic-shot -r X Y WIDTH HEIGHT` → enlarged area with a fine grid. `-r` reuses the same capture: several zooms without capturing again.
+3. **Act**: `clic click X Y`. Chain several actions in **a single call** (faster, and the screen state doesn't change between two calls).
+4. **Check**: new capture of the area, in the **same Bash command** as the action (`clic … && clic-shot …`), before the screen changes (panel hiding again, tooltip…).
 
-Viser le centre de l'élément, pas son bord. Pour un résultat lent (popup, appli qui s'ouvre), ajouter `wait 300` à `wait 1000` avant la capture.
+Aim at the center of an element, not its edge. For a slow result (popup, app opening), add `wait 300` to `wait 1000` before the capture.
 
-## Commandes `clic`
+## `clic` commands
 
-| Commande | Effet |
+| Command | Effect |
 |---|---|
-| `move X Y` | déplacer (survol) |
-| `click X Y [left\|right\|middle]` | clic (gauche par défaut) |
-| `dclick X Y` / `rclick X Y` | double-clic / clic droit |
-| `down X Y [b]` / `up X Y [b]` | appuyer / relâcher |
-| `drag X1 Y1 X2 Y2` | glisser-déposer (gauche), trajet progressif |
-| `scroll X Y N` | molette, N > 0 vers le bas, N < 0 vers le haut |
-| `hscroll X Y N` | molette horizontale, N > 0 vers la droite |
-| `key COMBO` | touche ou raccourci : `escape`, `return`, `backspace`, `space`, `tab`, `up`, `f5`, un caractère, ou `meta+n`, `meta+shift+v`, `ctrl+c` (modificateurs `meta`, `ctrl`, `alt`, `altgr`, `shift`) |
-| `type MOT` | tape MOT tel quel en AZERTY (fr), accents compris ; un espace : `key space` |
-| `wait MS` | pause (max 60 000) |
-| `ping` / `quit` | vérifier le démon / l'arrêter |
+| `move X Y` | move (hover) |
+| `click X Y [left\|right\|middle]` | click (left by default) |
+| `dclick X Y` / `rclick X Y` | double-click / right-click |
+| `down X Y [b]` / `up X Y [b]` | press / release |
+| `drag X1 Y1 X2 Y2` | drag and drop (left), gradual path |
+| `scroll X Y N` | wheel, N > 0 down, N < 0 up |
+| `hscroll X Y N` | horizontal wheel, N > 0 right |
+| `key COMBO` | key or shortcut: `escape`, `return`, `backspace`, `space`, `tab`, `up`, `f5`, a character, or `meta+n`, `meta+shift+v`, `ctrl+c` (modifiers `meta`, `ctrl`, `alt`, `altgr`, `shift`) |
+| `type WORD` | types WORD as is in AZERTY (fr), accents included; for a space: `key space` |
+| `wait MS` | pause (max 60,000) |
+| `ping` / `quit` | check the daemon / stop it |
 
-Exemple : `clic move 1440 1799 wait 300 click 2450 1759 wait 400`
+Example: `clic move 1440 1799 wait 300 click 2450 1759 wait 400`
 
-Une cible **sur un bord de l'écran** (x = 0 ou 2879, y = 0 ou 1799) déclenche automatiquement la « poussée » que KWin exige pour activer un bord (barre auto-masquée, coins actifs) : ~0,2 s de plus.
+A target **on a screen edge** (x = 0 or 2879, y = 0 or 1799) automatically triggers the "push" KWin requires to activate an edge (auto-hidden panel, hot corners): ~0.2 s more.
 
 ## `clic-shot`
 
 ```
-clic-shot                    écran entier réduit, grille 200 px
-clic-shot X Y L H            zone agrandie (jusqu'à ×4), grille auto
-  -r     réutiliser la dernière capture      -z F    zoom imposé (ex. 1, 3)
-  -g P   pas de grille en px (0 = aucune)    -o F    fichier de sortie
+clic-shot                    whole screen scaled down, 200 px grid
+clic-shot X Y W H            enlarged area (up to ×4), automatic grid
+  -r     reuse the last capture             -z F    forced zoom (e.g. 1, 3)
+  -g P   grid step in px (0 = none)          -o F    output file
 ```
 
-Les images vont dans `$XDG_RUNTIME_DIR/clic/` (effacées au bout d'une heure). Pour comparer avant/après, empiler deux captures : `magick A.png B.png -append AB.png`.
+Images go to `$XDG_RUNTIME_DIR/clic/` (deleted after an hour). To compare before/after, stack two captures: `magick A.png B.png -append AB.png`.
 
-## Exemple : barre des tâches auto-masquée en bas d'un écran 2880×1800
+## Example: auto-hidden taskbar at the bottom of a 2880×1800 screen
 
-À adapter à ton écran (relire les coordonnées sur une capture).
+Adapt to your screen (read the coordinates again on a capture).
 
-- **L'afficher** : `move 1440 1799 wait 300` (pointeur contre le bord du bas).
-- Elle **se remasque** dès que le pointeur n'est plus dessus, et aussi quand un widget change de taille sous le pointeur immobile. Donc **refaire apparaître la barre avant chaque clic** sur elle, dans le même appel :
+- **Show it**: `move 1440 1799 wait 300` (pointer against the bottom edge).
+- It **hides again** as soon as the pointer leaves it, and also when a widget changes size under a still pointer. So **reveal the panel again before each click** on it, in the same call:
   ```
   clic move 1440 1799 wait 300 click X 1759 wait 400 move 1440 1799 wait 300 move X 1765 wait 200 && clic-shot 1900 1720 980 80
   ```
-  (la 2e révélation sert uniquement à la capturer pour vérifier).
-- Les icônes et widgets de la barre sont vers **y ≈ 1759** ; relire leurs x sur une capture à chaque fois.
-- Clic sur une zone où la barre n'est plus affichée = clic dans la fenêtre du dessous : toujours révéler juste avant.
+  (the second reveal is only there to capture it for the check).
+- Panel icons and widgets are around **y ≈ 1759**; read their x again on a capture each time.
+- Clicking where the panel is no longer shown = clicking in the window below: always reveal it just before.
 
-## Précautions
+## Precautions
 
-- C'est le **vrai pointeur** de l'utilisateur, qui peut être en train de s'en servir. Rester bref, ne pas enchaîner des dizaines d'essais à l'aveugle, et le prévenir quand on va cliquer.
-- Ne jamais cliquer sur une action destructive ou engageante (supprimer, envoyer, payer, accepter une demande d'autorisation ou de sécurité) sans son accord explicite.
-- Survoler fait apparaître des infobulles qui peuvent cacher la cible : déplacer le pointeur ailleurs avant une capture si besoin.
-- **Clavier** (`key`, `type`) : il tape dans la fenêtre qui a le focus, souvent le terminal de l'agent lui-même. Vérifier d'abord quelle fenêtre est active, ne jamais envoyer `return` ni `escape` à l'aveugle. Le clavier virtuel n'existe que le temps d'une commande qui tape. `/dev/uinput` doit être accessible à l'utilisateur (règle uaccess, par exemple celle de KDE Connect).
-- **Essayer sans rien envoyer** : `CLIC_A_SEC=1 clic daemon 2880 1800 1.6` dans un `XDG_RUNTIME_DIR` à part écrit les touches sur sa sortie au lieu de créer des périphériques.
+- This is the user's **real pointer**, which they may be using. Be brief, don't chain dozens of blind attempts, and warn them before clicking.
+- Never click a destructive or binding action (delete, send, pay, accept a permission or security prompt) without their explicit agreement.
+- Hovering shows tooltips that can hide the target: move the pointer elsewhere before a capture if needed.
+- **Keyboard** (`key`, `type`): it types in the focused window, often the agent's own terminal. Check which window is active first, never send `return` or `escape` blindly. The virtual keyboard only exists while a typing command runs. `/dev/uinput` must be accessible to the user (uaccess rule, for example KDE Connect's).
+- **Try without sending anything**: `CLIC_A_SEC=1 clic daemon 2880 1800 1.6` in a separate `XDG_RUNTIME_DIR` writes the keys to its output instead of creating devices.
 
-## Dépannage
+## Troubleshooting
 
-- **Rien ne bouge** : `clic ping` ; si le démon est bloqué, `clic quit` (le prochain appel le relance).
-- **Clic décalé** après branchement d'un écran ou changement de résolution / d'échelle : `clic quit` (taille et échelle relues au relancement). Un seul écran a été testé.
-- **Barre qui n'apparaît pas** : vérifier qu'aucune fenêtre n'est en plein écran (KWin bloque alors les bords).
-- **Modifier l'outil** : éditer `src/clic.c` ou `scripts/`, puis relancer `scripts/install.sh`.
+- **Nothing moves**: `clic ping`; if the daemon is stuck, `clic quit` (the next call restarts it).
+- **Clicks offset** after plugging a screen or changing resolution / scale: `clic quit` (size and scale are read again at restart). Only a single screen has been tested.
+- **Panel doesn't appear**: check that no window is full screen (KWin then blocks the edges).
+- **Changing the tool**: edit `src/clic.c` or `scripts/`, then run `scripts/install.sh` again.
